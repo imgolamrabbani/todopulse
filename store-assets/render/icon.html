@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 256px;
+    height: 256px;
+    background: transparent;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  svg { width: 256px; height: 256px; display: block; }
+</style>
+</head>
+<body>
+  <svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#0F172A" />
+        <stop offset="100%" stop-color="#1E1B4B" />
+      </linearGradient>
+      <linearGradient id="pulse" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#F59E0B" />
+        <stop offset="55%" stop-color="#FBBF24" />
+        <stop offset="100%" stop-color="#10B981" />
+      </linearGradient>
+    </defs>
+    <rect x="10" y="10" width="236" height="236" rx="54" fill="url(#bg)" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="4" />
+    <!-- Subtle task lines -->
+    <rect x="54" y="64" width="148" height="14" rx="7" fill="#334155" />
+    <rect x="54" y="178" width="112" height="14" rx="7" fill="#334155" />
+    <!-- Bold Pulse / Check Wave -->
+    <path d="M44 134 L82 134 L104 92 L134 166 L160 110 L178 134 L212 134"
+          fill="none" stroke="url(#pulse)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="212" cy="134" r="10" fill="#10B981" />
+  </svg>
+</body>
+</html>

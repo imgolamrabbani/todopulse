@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px;
+    height: 640px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: radial-gradient(circle at 20% 20%, #1E1B4B 0%, #0B1020 55%, #060913 100%);
+    color: #F8FAFC;
+    overflow: hidden;
+    position: relative;
+  }
+  .grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(245, 158, 11, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245, 158, 11, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .wrap {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    padding: 64px 72px;
+    gap: 48px;
+  }
+  .left { max-width: 640px; }
+  .brand { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+  .brand-name { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    color: #FCD34D;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-size: 45px;
+    line-height: 1.12;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 18px;
+  }
+  h1 span {
+    background: linear-gradient(90deg, #FBBF24, #34D399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  p.sub { font-size: 19.5px; line-height: 1.5; color: #94A3B8; margin-bottom: 28px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pill {
+    background: rgba(30, 41, 59, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    color: #E2E8F0;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 8px;
+  }
+  .card {
+    width: 460px;
+    background: #0F172A;
+    border: 1px solid rgba(251, 191, 36, 0.28);
+    border-radius: 16px;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+    overflow: hidden;
+  }
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    background: #1E293B;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    font-size: 13px;
+    color: #94A3B8;
+  }
+  .status-ok {
+    background: rgba(16, 185, 129, 0.18);
+    color: #34D399;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+  .rows { padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .row {
+    background: #162036;
+    border: 1px solid #293548;
+    border-radius: 8px;
+    padding: 11px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+  }
+  .tag {
+    font-family: ui-monospace, monospace;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-right: 8px;
+  }
+  .t-todo { background: rgba(245, 158, 11, 0.2); color: #FBBF24; }
+  .t-fix { background: rgba(239, 68, 68, 0.2); color: #FCA5A5; }
+  .t-hack { background: rgba(167, 139, 250, 0.2); color: #C4B5FD; }
+  .age { font-family: ui-monospace, monospace; font-size: 11.5px; color: #94A3B8; }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="wrap">
+    <div class="left">
+      <div class="brand">
+        <svg width="52" height="52" viewBox="0 0 256 256">
+          <defs>
+            <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0F172A" />
+              <stop offset="100%" stop-color="#1E1B4B" />
+            </linearGradient>
+            <linearGradient id="pulse" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#F59E0B" />
+              <stop offset="100%" stop-color="#10B981" />
+            </linearGradient>
+          </defs>
+          <rect x="10" y="10" width="236" height="236" rx="54" fill="url(#bg)" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="4" />
+          <path d="M44 134 L82 134 L104 92 L134 166 L160 110 L178 134 L212 134" fill="none" stroke="url(#pulse)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-name">TodoPulse</span>
+      </div>
+      <div class="badge">● ZERO RIPGREP · WORKS ON REMOTE-SSH &amp; VS CODE v1.122+</div>
+      <h1>Ripgrep-Free <span>TODO &amp; Tech-Debt</span> Scanner</h1>
+      <p class="sub">Pure Node.js streaming scanner with zero binary dependencies. Instant sidebar tree, 1-click <code>todo-tree.*</code> migration, Git-Blame filtering &amp; Tech-Debt Dashboard.</p>
+      <div class="pills">
+        <span class="pill">Zero Native Binaries</span>
+        <span class="pill">1-Click Todo Tree Import</span>
+        <span class="pill">Git-Blame Age &amp; Author</span>
+        <span class="pill">Markdown / CSV Export</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span>TODOPULSE · WORKSPACE SCAN</span>
+        <span class="status-ok">412 files · 68 ms</span>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <div><span class="tag t-fix">FIXME</span> Replace legacy session lock</div>
+          <span class="age">142d · @alex</span>
+        </div>
+        <div class="row">
+          <div><span class="tag t-todo">TODO</span> Add rate-limit backoff retry</div>
+          <span class="age">38d · @maya</span>
+        </div>
+        <div class="row">
+          <div><span class="tag t-hack">HACK</span> Safari WebKit scroll workaround</div>
+          <span class="age">94d · @sam</span>
+        </div>
+        <div class="row">
+          <div><span class="tag t-todo">TODO</span> Wire OIDC token refresh test</div>
+          <span class="age">Uncommitted</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

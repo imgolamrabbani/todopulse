@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px;
+    height: 800px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #1E1E1E;
+    color: #CCCCCC;
+    overflow: hidden;
+  }
+  .vscode { display: grid; grid-template-rows: 32px 1fr 24px; height: 800px; }
+  .titlebar {
+    background: #323233;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 14px; font-size: 12px; border-bottom: 1px solid #252526;
+  }
+  .mac-dots { display: flex; gap: 7px; }
+  .mac-dot { width: 11px; height: 11px; border-radius: 50%; }
+  .main { display: grid; grid-template-columns: 48px 320px 1fr; height: 100%; }
+  .activity {
+    background: #333333; border-right: 1px solid #252526;
+    display: flex; flex-direction: column; align-items: center; padding-top: 12px; gap: 18px;
+  }
+  .act-icon {
+    width: 34px; height: 34px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center; color: #858585; font-size: 16px;
+  }
+  .act-icon.active { color: #FFFFFF; border-left: 2px solid #F59E0B; background: rgba(245, 158, 11, 0.14); }
+  .sidebar { background: #252526; border-right: 1px solid #1B1B1C; padding: 12px; font-size: 12.5px; }
+  .side-hdr {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: #FCD34D; margin-bottom: 10px;
+  }
+  .pill { background: #065F46; color: #6EE7B7; font-size: 10.5px; padding: 2px 8px; border-radius: 4px; }
+  .search-box {
+    background: #3C3C3C; border: 1px solid #555; border-radius: 4px;
+    padding: 5px 8px; font-size: 12px; color: #E2E8F0; margin-bottom: 12px;
+  }
+  .group { margin-bottom: 10px; }
+  .group-title { font-weight: 700; color: #E2E8F0; padding: 4px 6px; display: flex; justify-content: space-between; }
+  .cnt { background: #37373D; color: #CCCCCC; font-size: 10.5px; padding: 1px 7px; border-radius: 99px; }
+  .item {
+    padding: 5px 8px 5px 18px; border-radius: 4px; font-size: 12px;
+    display: flex; justify-content: space-between; gap: 6px;
+  }
+  .item.active { background: #37373D; color: #FFFFFF; }
+  .tag { font-family: ui-monospace, monospace; font-size: 10.5px; font-weight: 700; padding: 1px 5px; border-radius: 3px; }
+  .t-todo { background: rgba(245, 158, 11, 0.22); color: #FBBF24; }
+  .t-fix { background: rgba(239, 68, 68, 0.22); color: #FCA5A5; }
+  .t-bug { background: rgba(244, 63, 94, 0.22); color: #FDA4AF; }
+  .t-hack { background: rgba(167, 139, 250, 0.22); color: #C4B5FD; }
+
+  .editor { background: #1E1E1E; display: flex; flex-direction: column; position: relative; }
+  .tabs { background: #252526; display: flex; height: 35px; border-bottom: 1px solid #1E1E1E; }
+  .tab { padding: 8px 16px; font-size: 12.5px; background: #1E1E1E; color: #FFFFFF; border-top: 2px solid #F59E0B; }
+  .code { padding: 20px 26px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.75; }
+  .ln { color: #858585; display: inline-block; width: 34px; user-select: none; }
+  .hl-fix { background: rgba(239, 68, 68, 0.22); color: #FCA5A5; padding: 1px 4px; border-radius: 3px; font-weight: 700; }
+  .hl-todo { background: rgba(245, 158, 11, 0.22); color: #FBBF24; padding: 1px 4px; border-radius: 3px; font-weight: 700; }
+  .toast {
+    position: absolute; right: 22px; bottom: 22px; width: 380px;
+    background: #252526; border: 1px solid #3C3C3C; border-left: 4px solid #10B981;
+    border-radius: 6px; padding: 14px 16px; box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+    font-size: 12.5px;
+  }
+  .statusbar {
+    background: #007ACC; color: #FFFFFF; display: flex; justify-content: space-between;
+    align-items: center; padding: 0 14px; font-size: 11.5px;
+  }
+</style>
+</head>
+<body>
+<div class="vscode">
+  <div class="titlebar">
+    <div class="mac-dots">
+      <span class="mac-dot" style="background:#FF5F56"></span>
+      <span class="mac-dot" style="background:#FFBD2E"></span>
+      <span class="mac-dot" style="background:#27C93F"></span>
+    </div>
+    <span>session.ts — api-gateway — Remote-SSH: prod-staging-01</span>
+    <span style="color:#6EE7B7">● Ripgrep-Free Pure Node.js</span>
+  </div>
+  <div class="main">
+    <div class="activity">
+      <div class="act-icon">📁</div>
+      <div class="act-icon">🔍</div>
+      <div class="act-icon active">✓</div>
+      <div class="act-icon">⚙️</div>
+    </div>
+    <div class="sidebar">
+      <div class="side-hdr">
+        <span>TODOPULSE (24)</span>
+        <span class="pill">Group: File</span>
+      </div>
+      <div class="search-box">Filter tags, text, or path...</div>
+      <div class="group">
+        <div class="group-title"><span>▾ src/auth/session.ts</span><span class="cnt">4</span></div>
+        <div class="item active"><span><span class="tag t-fix">FIXME</span> Rotate Redis lock TTL</span><span style="color:#858585">:18</span></div>
+        <div class="item"><span><span class="tag t-todo">TODO</span> Support PKCE refresh</span><span style="color:#858585">:42</span></div>
+        <div class="item"><span><span class="tag t-bug">BUG</span> Clock skew on JWT exp</span><span style="color:#858585">:79</span></div>
+        <div class="item"><span><span class="tag t-hack">HACK</span> Fallback header case</span><span style="color:#858585">:104</span></div>
+      </div>
+      <div class="group">
+        <div class="group-title"><span>▾ src/workers/queue.ts</span><span class="cnt">3</span></div>
+        <div class="item"><span><span class="tag t-todo">TODO</span> Add dead-letter metric</span><span style="color:#858585">:12</span></div>
+        <div class="item"><span><span class="tag t-fix">FIXME</span> Unbounded retry delay</span><span style="color:#858585">:64</span></div>
+      </div>
+      <div class="group">
+        <div class="group-title"><span>▸ src/billing/webhook.ts</span><span class="cnt">5</span></div>
+      </div>
+      <div class="group">
+        <div class="group-title"><span>▸ webview/App.tsx</span><span class="cnt">12</span></div>
+      </div>
+    </div>
+    <div class="editor">
+      <div class="tabs"><div class="tab">src/auth/session.ts</div></div>
+      <div class="code">
+        <div><span class="ln">15</span><span style="color:#569CD6">export async function</span> <span style="color:#DCDCAA">acquireSessionLock</span>(userId: <span style="color:#4EC9B0">string</span>) {</div>
+        <div><span class="ln">16</span>  <span style="color:#C586C0">const</span> key = <span style="color:#CE9178">`lock:session:${userId}`</span>;</div>
+        <div><span class="ln">17</span>  <span style="color:#6A9955">// <span class="hl-fix">FIXME:</span> Rotate Redis lock TTL before token refresh expires</span></div>
+        <div><span class="ln">18</span>  <span style="color:#C586C0">const</span> ok = <span style="color:#C586C0">await</span> redis.set(key, <span style="color:#CE9178">'1'</span>, <span style="color:#CE9178">'EX'</span>, <span style="color:#B5CEA8">30</span>, <span style="color:#CE9178">'NX'</span>);</div>
+        <div><span class="ln">19</span>  <span style="color:#C586C0">return</span> Boolean(ok);</div>
+        <div><span class="ln">20</span>}</div>
+        <br />
+        <div><span class="ln">40</span><span style="color:#569CD6">export async function</span> <span style="color:#DCDCAA">refreshOAuthToken</span>(code: <span style="color:#4EC9B0">string</span>) {</div>
+        <div><span class="ln">41</span>  <span style="color:#6A9955">// <span class="hl-todo">TODO:</span> Support PKCE refresh verifier for mobile clients</span></div>
+        <div><span class="ln">42</span>  <span style="color:#C586C0">return</span> oauthClient.exchange(code);</div>
+        <div><span class="ln">43</span>}</div>
+      </div>
+      <div class="toast">
+        <strong style="color:#34D399">✓ Imported 4 todo-tree.* settings</strong>
+        <div style="color:#94A3B8;margin-top:4px">Migrated custom tags, exclude globs, and highlight colors into TodoPulse with zero ripgrep dependencies.</div>
+      </div>
+    </div>
+  </div>
+  <div class="statusbar">
+    <span>TodoPulse: 24 tasks across 412 files (68 ms) · Remote-SSH Ready</span>
+    <span>Zero Telemetry · Local Scanner</span>
+  </div>
+</div>
+</body>
+</html>

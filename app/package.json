@@ -1,0 +1,297 @@
+{
+  "name": "todopulse",
+  "displayName": "TodoPulse — Ripgrep-Free TODO & Tech-Debt Scanner",
+  "description": "Ripgrep-free comment & task scanner for VS Code, Remote-SSH, WSL & DevContainers. Never breaks on VS Code updates. TreeView, inline highlights, Todo Tree migrator, Git-blame age filters & Tech-Debt Dashboard.",
+  "version": "1.0.0",
+  "publisher": "caliberhttp",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "homepage": "https://imgolamrabbani.github.io/todopulse/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/imgolamrabbani/todopulse.git"
+  },
+  "bugs": {
+    "url": "https://github.com/imgolamrabbani/todopulse/issues"
+  },
+  "qna": "https://github.com/imgolamrabbani/todopulse/discussions",
+  "categories": [
+    "Other",
+    "Linters",
+    "Visualization"
+  ],
+  "keywords": [
+    "todo",
+    "todo tree",
+    "fixme",
+    "ripgrep",
+    "tech debt",
+    "remote ssh",
+    "comments",
+    "tasks",
+    "git blame"
+  ],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:todopulse.tree",
+    "onCommand:todopulse.scanWorkspace",
+    "onCommand:todopulse.openDashboard"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "todopulse",
+          "title": "TodoPulse",
+          "icon": "media/activitybar.svg"
+        }
+      ]
+    },
+    "views": {
+      "todopulse": [
+        {
+          "id": "todopulse.tree",
+          "name": "Tasks & Comments"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "todopulse.tree",
+        "contents": "No TODO, FIXME, BUG, HACK, NOTE, or XXX comments found yet.\n[Scan Workspace](command:todopulse.scanWorkspace)\n[Import Settings from Todo Tree](command:todopulse.importTodoTreeSettings)"
+      }
+    ],
+    "commands": [
+      {
+        "command": "todopulse.scanWorkspace",
+        "title": "Scan Workspace",
+        "category": "TodoPulse",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "todopulse.groupByFile",
+        "title": "Group by File",
+        "category": "TodoPulse",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "todopulse.groupByTag",
+        "title": "Group by Tag",
+        "category": "TodoPulse",
+        "icon": "$(tag)"
+      },
+      {
+        "command": "todopulse.groupByFolder",
+        "title": "Group by Folder",
+        "category": "TodoPulse",
+        "icon": "$(folder)"
+      },
+      {
+        "command": "todopulse.filterSearch",
+        "title": "Filter Tasks by Text",
+        "category": "TodoPulse",
+        "icon": "$(filter)"
+      },
+      {
+        "command": "todopulse.clearFilters",
+        "title": "Clear All Filters",
+        "category": "TodoPulse",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "todopulse.importTodoTreeSettings",
+        "title": "Import Settings from Todo Tree",
+        "category": "TodoPulse"
+      },
+      {
+        "command": "todopulse.filterByAuthor",
+        "title": "Filter by Git Author (Pro)",
+        "category": "TodoPulse",
+        "icon": "$(person)"
+      },
+      {
+        "command": "todopulse.filterByStaleAge",
+        "title": "Filter by Stale Age (Pro)",
+        "category": "TodoPulse",
+        "icon": "$(history)"
+      },
+      {
+        "command": "todopulse.filterByBranchDiff",
+        "title": "Filter by Current Branch Diff (Pro)",
+        "category": "TodoPulse",
+        "icon": "$(git-compare)"
+      },
+      {
+        "command": "todopulse.openDashboard",
+        "title": "Open Tech-Debt Dashboard (Pro)",
+        "category": "TodoPulse",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "todopulse.exportReport",
+        "title": "Export Sprint Report (Pro)",
+        "category": "TodoPulse",
+        "icon": "$(export)"
+      },
+      {
+        "command": "todopulse.activateLicense",
+        "title": "Activate Pro License",
+        "category": "TodoPulse"
+      },
+      {
+        "command": "todopulse.deactivateLicense",
+        "title": "Deactivate Pro License",
+        "category": "TodoPulse"
+      },
+      {
+        "command": "todopulse.showLicenseStatus",
+        "title": "License Status",
+        "category": "TodoPulse"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "todopulse.scanWorkspace",
+          "when": "view == todopulse.tree",
+          "group": "navigation@1"
+        },
+        {
+          "command": "todopulse.filterSearch",
+          "when": "view == todopulse.tree",
+          "group": "navigation@2"
+        },
+        {
+          "command": "todopulse.openDashboard",
+          "when": "view == todopulse.tree",
+          "group": "navigation@3"
+        },
+        {
+          "command": "todopulse.groupByFile",
+          "when": "view == todopulse.tree",
+          "group": "1_grouping@1"
+        },
+        {
+          "command": "todopulse.groupByTag",
+          "when": "view == todopulse.tree",
+          "group": "1_grouping@2"
+        },
+        {
+          "command": "todopulse.groupByFolder",
+          "when": "view == todopulse.tree",
+          "group": "1_grouping@3"
+        },
+        {
+          "command": "todopulse.filterByAuthor",
+          "when": "view == todopulse.tree",
+          "group": "2_pro@1"
+        },
+        {
+          "command": "todopulse.filterByStaleAge",
+          "when": "view == todopulse.tree",
+          "group": "2_pro@2"
+        },
+        {
+          "command": "todopulse.filterByBranchDiff",
+          "when": "view == todopulse.tree",
+          "group": "2_pro@3"
+        },
+        {
+          "command": "todopulse.exportReport",
+          "when": "view == todopulse.tree",
+          "group": "2_pro@4"
+        },
+        {
+          "command": "todopulse.clearFilters",
+          "when": "view == todopulse.tree",
+          "group": "3_reset@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "TodoPulse",
+      "properties": {
+        "todopulse.tags": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["TODO", "FIXME", "BUG", "HACK", "NOTE", "XXX"],
+          "description": "Comment tags to scan across the workspace."
+        },
+        "todopulse.caseSensitive": {
+          "type": "boolean",
+          "default": false,
+          "description": "Match tags case-sensitively."
+        },
+        "todopulse.excludeGlobs": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Additional glob patterns to exclude from scanning."
+        },
+        "todopulse.respectGitignore": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically respect .gitignore and .vscodeignore rules."
+        },
+        "todopulse.maxFileSizeBytes": {
+          "type": "number",
+          "default": 1048576,
+          "description": "Maximum file size in bytes to scan (default 1 MB)."
+        },
+        "todopulse.enableHighlights": {
+          "type": "boolean",
+          "default": true,
+          "description": "Highlight matching comment tags inline inside active text editors."
+        },
+        "todopulse.tagColors": {
+          "type": "object",
+          "default": {
+            "TODO": "#F59E0B",
+            "FIXME": "#EF4444",
+            "BUG": "#DC2626",
+            "HACK": "#A855F7",
+            "NOTE": "#3B82F6",
+            "XXX": "#EC4899"
+          },
+          "description": "Custom hex colors per comment tag."
+        },
+        "todopulse.polarOrganizationId": {
+          "type": "string",
+          "default": "c9b3a57f-c07f-4f81-b9b8-aa9f5b497a1e",
+          "description": "Polar.sh Organization ID for optional Pro license validation."
+        },
+        "todopulse.polarCheckoutUrl": {
+          "type": "string",
+          "default": "https://buy.polar.sh/polar_cl_wsM9r9y1kBAy9ef0mBAL5EnlLwSt3E8MHYs5S0n7F0C",
+          "description": "Checkout URL opened when upgrading to TodoPulse Pro."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc -p webview/tsconfig.json --noEmit",
+    "build:ext": "node esbuild.config.mjs",
+    "build:webview": "vite build --config webview/vite.config.ts",
+    "build": "npm run build:ext && npm run build:webview",
+    "test": "vitest run",
+    "package": "vsce package --no-dependencies -o ../dist-packages/todopulse-1.0.0.vsix"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/vscode": "^1.90.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "@vscode/vsce": "^3.3.2",
+    "esbuild": "^0.25.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "vitest": "^3.0.5"
+  }
+}

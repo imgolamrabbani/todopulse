@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px;
+    height: 800px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #14171F;
+    color: #E2E8F0;
+    overflow: hidden;
+  }
+  .shell { display: grid; grid-template-rows: 52px 1fr 28px; height: 800px; }
+  .topbar {
+    background: #1E293B; border-bottom: 1px solid #334155;
+    padding: 0 24px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .pro-tag {
+    background: linear-gradient(90deg, #F59E0B, #10B981);
+    color: #0F172A; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 4px;
+  }
+  .actions { display: flex; gap: 10px; }
+  .btn { background: #334155; color: #F8FAFC; padding: 6px 14px; border-radius: 6px; font-size: 12.5px; font-weight: 600; }
+  .btn-primary { background: #F59E0B; color: #0F172A; }
+
+  .content { padding: 22px 24px; display: flex; flex-direction: column; gap: 18px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .kpi { background: #1E293B; border: 1px solid #334155; border-radius: 10px; padding: 16px 18px; }
+  .kpi-lbl { font-size: 12px; color: #94A3B8; margin-bottom: 6px; }
+  .kpi-val { font-size: 26px; font-weight: 800; }
+
+  .grid-2 { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 18px; flex: 1; }
+  .panel { background: #1E293B; border: 1px solid #334155; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .panel-title { font-size: 14px; font-weight: 700; color: #F8FAFC; }
+  .bar-row { display: grid; grid-template-columns: 72px 1fr 48px; align-items: center; gap: 10px; font-size: 12.5px; }
+  .bar-track { height: 12px; background: #0F172A; border-radius: 99px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 99px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #2D3B4E; }
+  th { color: #94A3B8; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .age-badge { background: rgba(239, 68, 68, 0.18); color: #FCA5A5; padding: 2px 8px; border-radius: 4px; font-family: ui-monospace, monospace; font-size: 11.5px; }
+  .statusbar {
+    background: #0F172A; border-top: 1px solid #334155; padding: 0 24px;
+    display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #94A3B8;
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:10px;font-weight:700">
+      <span>TodoPulse — Local Tech-Debt Dashboard</span>
+      <span class="pro-tag">PRO</span>
+    </div>
+    <div class="actions">
+      <div class="btn">Export Markdown</div>
+      <div class="btn">Export CSV</div>
+      <div class="btn btn-primary">Export JSON</div>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-lbl">Total Tasks</div><div class="kpi-val" style="color:#FBBF24">142</div></div>
+      <div class="kpi"><div class="kpi-lbl">Stale (&gt; 90 Days)</div><div class="kpi-val" style="color:#F87171">28</div></div>
+      <div class="kpi"><div class="kpi-lbl">Uncommitted / New</div><div class="kpi-val" style="color:#34D399">6</div></div>
+      <div class="kpi"><div class="kpi-lbl">Top Hotspot</div><div class="kpi-val" style="font-size:16px;margin-top:6px;color:#38BDF8">src/auth/session.ts (14)</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-title">Tag Distribution</div>
+        <div class="bar-row"><span>TODO</span><div class="bar-track"><div class="bar-fill" style="width:62%;background:#F59E0B"></div></div><span>88</span></div>
+        <div class="bar-row"><span>FIXME</span><div class="bar-track"><div class="bar-fill" style="width:20%;background:#EF4444"></div></div><span>29</span></div>
+        <div class="bar-row"><span>BUG</span><div class="bar-track"><div class="bar-fill" style="width:9%;background:#F43F5E"></div></div><span>13</span></div>
+        <div class="bar-row"><span>HACK</span><div class="bar-track"><div class="bar-fill" style="width:6%;background:#A78BFA"></div></div><span>8</span></div>
+        <div class="bar-row"><span>NOTE</span><div class="bar-track"><div class="bar-fill" style="width:3%;background:#38BDF8"></div></div><span>4</span></div>
+
+        <div class="panel-title" style="margin-top:12px">Top Hotspot Files</div>
+        <table>
+          <thead><tr><th>File</th><th>Tasks</th><th>Top Tag</th></tr></thead>
+          <tbody>
+            <tr><td>src/auth/session.ts</td><td>14</td><td style="color:#FCA5A5">FIXME</td></tr>
+            <tr><td>src/billing/webhook.ts</td><td>11</td><td style="color:#FBBF24">TODO</td></tr>
+            <tr><td>src/workers/queue.ts</td><td>9</td><td style="color:#FBBF24">TODO</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Oldest / Stalest Tasks (Click to Jump)</div>
+        <table>
+          <thead><tr><th>Tag</th><th>Location</th><th>Author</th><th>Age</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td style="color:#FCA5A5;font-weight:700">FIXME</td><td>session.ts:18</td><td>@alex</td><td><span class="age-badge">214d</span></td><td>Rotate Redis lock TTL</td></tr>
+            <tr><td style="color:#C4B5FD;font-weight:700">HACK</td><td>parser.ts:92</td><td>@sam</td><td><span class="age-badge">187d</span></td><td>Strip BOM header manually</td></tr>
+            <tr><td style="color:#FBBF24;font-weight:700">TODO</td><td>webhook.ts:44</td><td>@maya</td><td><span class="age-badge">143d</span></td><td>Verify idempotency key</td></tr>
+            <tr><td style="color:#FDA4AF;font-weight:700">BUG</td><td>retry.ts:11</td><td>@alex</td><td><span class="age-badge">118d</span></td><td>Jitter overflows maxInt</td></tr>
+            <tr><td style="color:#FBBF24;font-weight:700">TODO</td><td>cache.ts:67</td><td>@lee</td><td><span class="age-badge">96d</span></td><td>Evict expired keys</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="statusbar">
+    <span>Local Analytics · 100% Offline · Zero Telemetry</span>
+    <span>Click any row to open in VS Code Editor</span>
+  </div>
+</div>
+</body>
+</html>

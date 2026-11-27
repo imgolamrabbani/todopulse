@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px;
+    height: 800px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #14171F;
+    color: #E2E8F0;
+    overflow: hidden;
+  }
+  .shell { display: grid; grid-template-rows: 52px 1fr 28px; height: 800px; }
+  .topbar {
+    background: #1E293B; border-bottom: 1px solid #334155;
+    padding: 0 24px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .pro-tag {
+    background: linear-gradient(90deg, #F59E0B, #10B981);
+    color: #0F172A; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 4px;
+  }
+  .split { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 20px; padding: 22px 24px; }
+  .panel { background: #1E293B; border: 1px solid #334155; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .panel-hdr {
+    padding: 14px 18px; background: #243247; border-bottom: 1px solid #334155;
+    display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 14px;
+  }
+  .filters { display: flex; gap: 8px; padding: 14px 18px; border-bottom: 1px solid #334155; flex-wrap: wrap; }
+  .chip { background: #0F172A; border: 1px solid #334155; padding: 5px 11px; border-radius: 99px; font-size: 12px; color: #CBD5E1; }
+  .chip.active { border-color: #F59E0B; color: #FCD34D; background: rgba(245, 158, 11, 0.14); }
+  .blame-list { padding: 14px 18px; display: flex; flex-direction: column; gap: 10px; }
+  .blame-row {
+    background: #0F172A; border: 1px solid #334155; border-left: 4px solid #F59E0B;
+    border-radius: 8px; padding: 12px 14px; font-size: 13px;
+  }
+  .meta { font-family: ui-monospace, monospace; font-size: 11.5px; color: #94A3B8; margin-top: 6px; }
+  .export-code {
+    padding: 18px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px; line-height: 1.65; color: #CBD5E1; background: #0B1020; flex: 1;
+  }
+  .statusbar {
+    background: #0F172A; border-top: 1px solid #334155; padding: 0 24px;
+    display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #94A3B8;
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:10px;font-weight:700">
+      <span>TodoPulse — Git-Blame Filtering &amp; Sprint Export</span>
+      <span class="pro-tag">PRO</span>
+    </div>
+    <span style="color:#34D399;font-size:12.5px">● Cached git blame --porcelain</span>
+  </div>
+
+  <div class="split">
+    <div class="panel">
+      <div class="panel-hdr">
+        <span>Git-Blame Filter</span>
+        <span style="color:#FCD34D;font-size:12px">4 matching tasks</span>
+      </div>
+      <div class="filters">
+        <span class="chip active">Age &gt; 90 days</span>
+        <span class="chip">Author: @alex</span>
+        <span class="chip">Current Branch Diff</span>
+        <span class="chip">Uncommitted</span>
+      </div>
+      <div class="blame-list">
+        <div class="blame-row">
+          <div><strong style="color:#FCA5A5">FIXME</strong> Rotate Redis lock TTL before token refresh</div>
+          <div class="meta">src/auth/session.ts:18 · sha a81f2c09 · @alex · 214d ago</div>
+        </div>
+        <div class="blame-row" style="border-left-color:#EF4444">
+          <div><strong style="color:#FDA4AF">BUG</strong> Jitter overflows maxInt on 32-bit timers</div>
+          <div class="meta">src/workers/retry.ts:11 · sha 3d90e112 · @alex · 118d ago</div>
+        </div>
+        <div class="blame-row" style="border-left-color:#A78BFA">
+          <div><strong style="color:#C4B5FD">HACK</strong> Strip UTF-8 BOM header manually</div>
+          <div class="meta">src/core/parser.ts:92 · sha 7f12b401 · @sam · 187d ago</div>
+        </div>
+        <div class="blame-row">
+          <div><strong style="color:#FBBF24">TODO</strong> Verify webhook idempotency key</div>
+          <div class="meta">src/billing/webhook.ts:44 · sha 9c210e44 · @maya · 143d ago</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-hdr">
+        <span>Sprint Report Export (Markdown / CSV / JSON)</span>
+        <span style="color:#94A3B8;font-size:12px">sprint-tech-debt.md</span>
+      </div>
+      <pre class="export-code"># TodoPulse Tech-Debt Sprint Report
+Generated: 2026-11-27 · Total: 4 stale (&gt;90d)
+
+| Tag | File | Line | Author | Age | Description |
+|---|---|---:|---|---:|---|
+| FIXME | src/auth/session.ts | 18 | @alex | 214d | Rotate Redis lock TTL |
+| HACK | src/core/parser.ts | 92 | @sam | 187d | Strip UTF-8 BOM header |
+| TODO | src/billing/webhook.ts | 44 | @maya | 143d | Verify idempotency key |
+| BUG | src/workers/retry.ts | 11 | @alex | 118d | Jitter overflows maxInt |
+
+---
+Formats available:
+• Markdown GFM Table (GitHub Issues / PRs / Notion)
+• RFC-4180 CSV (Jira / Linear / Google Sheets)
+• Structured JSON (CI Quality Gates)</pre>
+    </div>
+  </div>
+
+  <div class="statusbar">
+    <span>TodoPulse Pro · Git-Blame &amp; Sprint Export</span>
+    <span>Zero Cloud · Pure Local Git CLI</span>
+  </div>
+</div>
+</body>
+</html>
