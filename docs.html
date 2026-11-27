@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation — TodoPulse</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">⚡ TodoPulse</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="docs.html">Docs</a>
+        <a href="privacy.html">Privacy</a>
+        <button id="theme-toggle" class="theme-btn" type="button">Light Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container prose">
+    <h1>TodoPulse Documentation</h1>
+    <p class="lead">Zero-config ripgrep-free comment &amp; task scanning for VS Code, Remote-SSH, WSL, and Cursor.</p>
+
+    <h2>1. Quickstart</h2>
+    <ol>
+      <li>Install <strong>TodoPulse</strong> from the <a href="https://marketplace.visualstudio.com/items?itemName=caliberhttp.todopulse" target="_blank" rel="noopener">VS Code Marketplace</a> (<code>caliberhttp.todopulse</code>), <a href="https://open-vsx.org/extension/caliberhttp/todopulse" target="_blank" rel="noopener">Open VSX</a>, or download the signed <code>.vsix</code> directly from <a href="https://github.com/imgolamrabbani/todopulse/releases/tag/v1.0.0" target="_blank" rel="noopener">GitHub Releases (v1.0.0)</a>.</li>
+      <li>Open the <strong>TodoPulse</strong> icon in the Activity Bar—your workspace scans automatically in milliseconds.</li>
+      <li>Migrating from Todo Tree? Run Command Palette → <code>TodoPulse: Import Settings from Todo Tree</code>.</li>
+    </ol>
+
+    <h2>2. Pro Features</h2>
+    <ul>
+      <li><strong>Git-Blame Filtering:</strong> Filter the TreeView by author, stale age (<code>&gt;30d</code>, <code>&gt;90d</code>, <code>&gt;180d</code>), uncommitted changes, or current branch diff.</li>
+      <li><strong>Tech-Debt Dashboard:</strong> Run <code>TodoPulse: Open Tech-Debt Dashboard</code> for KPIs, tag distribution, hotspot files, and stalest tasks.</li>
+      <li><strong>Sprint Export:</strong> Export filtered tasks to Markdown, RFC-4180 CSV, or JSON.</li>
+    </ul>
+
+    <h2>3. Polar.sh License Activation</h2>
+    <p>Purchase a Pro license via Polar.sh (<a data-polar-checkout="primary" href="https://buy.polar.sh/polar_cl_wsM9r9y1kBAy9ef0mBAL5EnlLwSt3E8MHYs5S0n7F0C" target="_blank" rel="noopener">$12 Early Bird Perpetual</a> or <a data-polar-checkout="monthly" href="https://buy.polar.sh/polar_cl_yqypNcBuYHVgXcdoyuYAbtzASrxRsBHZ57HvH3B6efr" target="_blank" rel="noopener">$4/mo Monthly</a>), then run <code>TodoPulse: Activate Pro License</code> and paste your <code>TODOPULSE-...</code> key. Keys are stored in VS Code <code>SecretStorage</code> with 72-hour silent re-validation and a <strong>14-day offline grace window</strong>.</p>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 TodoPulse</span>
+      <div class="footer-links">
+        <a href="https://github.com/imgolamrabbani/todopulse" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/imgolamrabbani/todopulse/releases/tag/v1.0.0" target="_blank" rel="noopener">Releases</a>
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

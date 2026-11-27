@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TodoPulse — Ripgrep-Free TODO &amp; Tech-Debt Scanner for VS Code</title>
+  <meta name="description" content="Ripgrep-free comment and task scanner for VS Code, Remote-SSH, WSL, and Cursor. Zero native binaries. 1-click todo-tree.* migration." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html"><span>⚡ TodoPulse</span></a>
+      <nav class="nav-links">
+        <a class="hide-sm" href="#features">Features</a>
+        <a class="hide-sm" href="#pricing">Pricing</a>
+        <a href="docs.html">Docs</a>
+        <a href="privacy.html">Privacy</a>
+        <button id="theme-toggle" class="theme-btn" type="button">Light Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="pill">● Zero Ripgrep · Remote-SSH &amp; VS Code v1.122+ Ready</div>
+        <h1>Ripgrep-Free <span class="grad">TODO &amp; Tech-Debt</span> Scanner for VS Code</h1>
+        <p class="lead">Never hit <code>Failed to find vscode-ripgrep</code> again. TodoPulse runs on pure Node.js 20+ with zero native binaries—working identically on Desktop, Remote-SSH, WSL, DevContainers, and Cursor.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://marketplace.visualstudio.com/items?itemName=caliberhttp.todopulse" target="_blank" rel="noopener">Install on VS Code Marketplace</a>
+          <a class="btn btn-secondary" href="https://open-vsx.org/extension/caliberhttp/todopulse" target="_blank" rel="noopener">Install on Open VSX</a>
+          <a class="btn btn-secondary" href="https://github.com/imgolamrabbani/todopulse/releases/tag/v1.0.0" target="_blank" rel="noopener">Download VSIX (v1.0.0)</a>
+        </div>
+        <div class="trust-note">Free Forever Core ($0) · 1-Click <code>todo-tree.*</code> Settings Migration · Zero Telemetry</div>
+      </div>
+
+      <div class="preview-card" aria-label="Interactive TodoPulse preview">
+        <div class="preview-tabs">
+          <button class="preview-tab active" type="button" data-snippet="scan">Pure Node Scan</button>
+          <button class="preview-tab" type="button" data-snippet="migrate">Todo Tree Import</button>
+          <button class="preview-tab" type="button" data-snippet="blame">Git-Blame &amp; Export</button>
+        </div>
+        <pre id="preview-code" class="preview-code">// Pure Node.js 20+ Streaming Scanner (Zero Ripgrep)
+// Works on VS Code v1.122+, Remote-SSH, WSL &amp; Cursor
+
+src/auth/session.ts
+  [FIXME:18]  Rotate Redis lock TTL before refresh
+  [TODO:42]   Support PKCE refresh verifier
+  [BUG:79]    Clock skew on JWT exp check
+
+src/workers/queue.ts
+  [TODO:12]   Add dead-letter queue metric
+  [HACK:64]   Bounded backoff cap for legacy worker</pre>
+        <div class="preview-footer">
+          <span>TodoPulse Scanner</span>
+          <span id="preview-status" class="status-badge">412 files scanned in 68 ms · 0 native binaries</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <h2 class="section-title">Built to never break on editor updates</h2>
+      <p class="section-sub">A clean-room replacement for legacy ripgrep-dependent scanners, with optional tech-debt analytics for engineering teams.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Zero Native Binaries</h3>
+          <p>Uses VS Code's native <code>workspace.findFiles</code> + pure Node.js streaming. Zero <code>vscode-ripgrep</code> path hacks on Remote-SSH or WSL.</p>
+        </div>
+        <div class="card">
+          <h3>1-Click Todo Tree Migration</h3>
+          <p>Run <code>TodoPulse: Import Settings from Todo Tree</code> to import your existing <code>todo-tree.*</code> tags, excludes, and colors.</p>
+        </div>
+        <div class="card">
+          <h3>Smart Ignore &amp; Binary Skip</h3>
+          <p>Respects <code>.gitignore</code> and <code>.vscodeignore</code>, skips lockfiles, and detects NUL bytes to avoid stalling on binaries.</p>
+        </div>
+        <div class="card">
+          <h3>Git-Blame Author &amp; Age</h3>
+          <p>Filter tasks by commit author, stale age (<code>&gt;30d</code>, <code>&gt;90d</code>, <code>&gt;180d</code>), uncommitted lines, or current branch diff.</p>
+        </div>
+        <div class="card">
+          <h3>Local Tech-Debt Dashboard</h3>
+          <p>Visualize tag distribution, hotspot files, and stalest tasks in a native VS Code Webview themed to your editor.</p>
+        </div>
+        <div class="card">
+          <h3>Sprint Report Export</h3>
+          <p>Export filtered tasks to Markdown GFM tables, RFC-4180 CSV (Jira/Linear/Sheets), or structured JSON in one click.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <h2 class="section-title">Simple, Honest Pricing</h2>
+      <p class="section-sub">Daily TODO scanning, TreeView, decorations, and migration are free forever. Upgrade only for Git-blame filtering, the Tech-Debt Dashboard, and Sprint Exports.</p>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>TodoPulse Free</h3>
+          <div class="price-tag">$0 <span style="font-size:1rem;font-weight:500;color:var(--muted)">Forever</span></div>
+          <div class="price-sub">No login. No telemetry. Unlimited files &amp; tags.</div>
+          <ul class="price-list">
+            <li>✓ Ripgrep-free pure Node.js 20+ scanner</li>
+            <li>✓ Sidebar TreeView (File / Tag / Folder grouping)</li>
+            <li>✓ Unlimited built-in &amp; custom regex tags</li>
+            <li>✓ <code>.gitignore</code> / <code>.vscodeignore</code> + binary skipping</li>
+            <li>✓ Inline gutter icons &amp; 1-click <code>todo-tree.*</code> import</li>
+          </ul>
+          <a class="btn btn-secondary" href="https://marketplace.visualstudio.com/items?itemName=caliberhttp.todopulse" target="_blank" rel="noopener">Install Free Extension</a>
+        </div>
+
+        <div class="price-card featured">
+          <h3>TodoPulse Pro</h3>
+          <div class="price-tag">$12 <span style="font-size:1rem;font-weight:500;color:var(--muted)">Early Bird · $15 Perpetual (or $4/mo)</span></div>
+          <div class="price-sub">All v1.x updates · Up to 3 personal machines · 14-day offline grace</div>
+          <ul class="price-list">
+            <li>✓ Everything in Free Forever</li>
+            <li>✓ Git-Blame author, age &amp; branch-diff filtering</li>
+            <li>✓ Local Tech-Debt Dashboard Webview</li>
+            <li>✓ Hotspot files &amp; stalest tasks leaderboard</li>
+            <li>✓ One-click Markdown, CSV &amp; JSON sprint export</li>
+          </ul>
+          <div class="cta-row" style="margin-bottom:0">
+            <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_wsM9r9y1kBAy9ef0mBAL5EnlLwSt3E8MHYs5S0n7F0C" target="_blank" rel="noopener">Get Pro ($12 Early Bird)</a>
+            <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_yqypNcBuYHVgXcdoyuYAbtzASrxRsBHZ57HvH3B6efr" target="_blank" rel="noopener">$4/mo Option</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Free ($0 Forever)</th>
+              <th>Pro ($12 Early Bird / $15 Perpetual / $4/mo)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Ripgrep-Free Streaming Scanner (Remote-SSH, WSL, v1.122+)</td><td>Full</td><td>Full</td></tr>
+            <tr><td>Activity Bar TreeView, Decorations &amp; Live Save Rescan</td><td>Unlimited</td><td>Unlimited</td></tr>
+            <tr><td>One-Click <code>todo-tree.*</code> Settings Migrator</td><td>Full</td><td>Full</td></tr>
+            <tr><td>Git-Blame Author, Stale Age &amp; Branch Diff Filtering</td><td>—</td><td>Included</td></tr>
+            <tr><td>Local Tech-Debt Dashboard Webview</td><td>—</td><td>Included</td></tr>
+            <tr><td>Markdown / RFC-4180 CSV / JSON Sprint Export</td><td>—</td><td>Included</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="privacy-box">
+        <h2 style="margin-top:0">Privacy Promise: Zero Telemetry, 100% Local</h2>
+        <p style="margin-bottom:0;color:var(--muted)">TodoPulse collects <strong>zero telemetry, zero analytics, and zero crash reports</strong>. Your source code and task lists never leave your machine. Outbound requests occur only if you activate a Polar.sh Pro license key. <a href="privacy.html">Read full Privacy Policy →</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 TodoPulse · 100% Local-First</span>
+      <div class="footer-links">
+        <a href="https://github.com/imgolamrabbani/todopulse" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/imgolamrabbani/todopulse/releases/tag/v1.0.0" target="_blank" rel="noopener">Releases</a>
+        <a href="docs.html">Documentation</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
