@@ -104,6 +104,7 @@ export class TodoTreeProvider implements vscode.TreeDataProvider<TodoTreeNode> {
     }
     ti.description = metaParts.join(' · ');
     ti.tooltip = `${item.relativePath}:${item.line + 1}\n${item.lineText}`;
+    ti.contextValue = 'todoItem';
     ti.iconPath = new vscode.ThemeIcon(iconForTag(item.tag));
     ti.command = {
       command: 'vscode.open',

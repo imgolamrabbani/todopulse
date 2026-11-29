@@ -1,8 +1,11 @@
 import * as vscode from 'vscode';
+import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { promisify } from 'node:util';
 import { DecorationManager } from './core/decorations';
+import { formatGithubIssue } from './core/issueFormatter';
 import { scanSingleFile, scanWorkspace } from './core/scanner';
 import { migrateTodoTreeSettings } from './core/todoTreeMigrator';
 import {
@@ -26,7 +29,9 @@ import {
   buildEmptyScanResult,
   type DashboardWebviewMessage,
 } from './ui/dashboardPanel';
-import { TodoTreeProvider } from './ui/todoTreeProvider';
+import { TodoTreeProvider, type TodoTreeNode } from './ui/todoTreeProvider';
+
+const execFileAsync = promisify(execFile);
 
 const DEFAULT_POLAR_ORG_ID = 'c9b3a57f-c07f-4f81-b9b8-aa9f5b497a1e';
 const DEFAULT_CHECKOUT_URL =
@@ -332,6 +337,87 @@ export function activate(context: vscode.ExtensionContext): void {
             ? `Imported Todo Tree settings (${migrated.importedFields.join(', ')}) into TodoPulse!`
             : 'No legacy todo-tree.* overrides found; TodoPulse defaults are active.'
         );
+      }
+    ),
+
+    vscode.commands.registerCommand(
+      'todopulse.createGithubIssue',
+      async (node?: TodoTreeNode) => {
+        let targetItem = node && node.kind === 'item' ? node.item : undefined;
+
+        if (!targetItem) {
+          const filtered = treeProvider.getFilteredItems();
+          if (filtered.length === 0) {
+            void vscode.window.showInformationMessage(
+              'No TodoPulse tasks found. Run a workspace scan first.'
+            );
+            return;
+          }
+          const picked = await vscode.window.showQuickPick(
+            filtered.map((item) => ({
+              label: `[${item.tag}] ${item.text}`,
+              description: `${item.relativePath}:${item.line + 1}`,
+              item,
+            })),
+            { placeHolder: 'Select a task to turn into a GitHub Issue' }
+          );
+          targetItem = picked?.item;
+        }
+        if (!targetItem) return;
+
+        // Read surrounding ±3 lines snippet safely
+        let snippet = targetItem.lineText;
+        try {
+          const content = await fs.readFile(targetItem.filePath, 'utf8');
+          const lines = content.split(/\r?\n/);
+          const from = Math.max(0, targetItem.line - 2);
+          const to = Math.min(lines.length, targetItem.line + 4);
+          snippet = lines.slice(from, to).join('\n');
+        } catch {
+          // Fallback to single line
+        }
+
+        // Detect origin GitHub remote if available
+        let remoteUrl: string | undefined;
+        const root = getWorkspaceRoot();
+        if (root) {
+          try {
+            const { stdout } = await execFileAsync(
+              'git',
+              ['remote', 'get-url', 'origin'],
+              { cwd: root, timeout: 3000 }
+            );
+            remoteUrl = stdout.trim() || undefined;
+          } catch {
+            remoteUrl = undefined;
+          }
+        }
+
+        const formatted = formatGithubIssue(targetItem, { snippet, remoteUrl });
+        if (formatted.issueUrl) {
+          const choice = await vscode.window.showInformationMessage(
+            `Ready to open GitHub Issue: "${formatted.title}"`,
+            'Open in Browser',
+            'Copy Markdown'
+          );
+          if (choice === 'Open in Browser') {
+            void vscode.env.openExternal(vscode.Uri.parse(formatted.issueUrl));
+          } else if (choice === 'Copy Markdown') {
+            await vscode.env.clipboard.writeText(
+              `# ${formatted.title}\n\n${formatted.body}`
+            );
+            void vscode.window.showInformationMessage(
+              'Copied GitHub Issue Markdown to clipboard.'
+            );
+          }
+        } else {
+          await vscode.env.clipboard.writeText(
+            `# ${formatted.title}\n\n${formatted.body}`
+          );
+          void vscode.window.showInformationMessage(
+            'No GitHub origin remote detected — copied formatted Issue Markdown to clipboard.'
+          );
+        }
       }
     ),
 

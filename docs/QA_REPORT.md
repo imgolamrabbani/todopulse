@@ -84,3 +84,24 @@ Verified all 3 `ProFeatureId` capabilities are guarded via `featureGate.requireP
 ## Final Gatekeeper Verdict
 
 **APPROVED FOR LAUNCH.** Product #2 (**TodoPulse** `caliberhttp.todopulse` v1.0.0) passed 100% of automated QA, Pro feature gating, VSIX policy, live Polar.sh wiring, PNG asset, and storefront checks with **0 defects**.
+
+---
+
+## Cycle 12 Audit Addendum — TodoPulse `v1.1.0` (1-Click GitHub Issue Generator)
+
+**Date:** 2026-11-29  
+**Artifact Audited:** `products/todopulse/dist-packages/todopulse-1.1.0.vsix`  
+**Verdict:** **PASS (0 Defects)**
+
+- **Typecheck & Automated Tests (`products/todopulse/app/`):**
+  - `npm run typecheck` (`tsc --noEmit && tsc -p webview/tsconfig.json --noEmit`): **0 errors** (`strict: true`).
+  - `npm test` (Vitest v3.2.7): **3/3 test files passed, 27/27 tests passed** (`licensing.test.ts`: 16, `core.test.ts`: 7 including GitHub remote parsing, code-fence language inference, issue Markdown & URL builder tests, `pro.test.ts`: 4) in 1.05s.
+  - Static scan on `app/src/core/issueFormatter.ts` and `app/src/extension.ts`: **0** stubs / `TODO:` / `FIXME:` / `console.log`.
+- **VSIX Package & Live Polar.sh Wiring (`products/todopulse/dist-packages/todopulse-1.1.0.vsix`):**
+  - **Archive Size:** `122 KB` (12 files, 319,734 bytes uncompressed, `< 2 MB`).
+  - **Bundle Hygiene:** Zero `node_modules/`, zero `.map`, PNG-only extension icon (`media/icon.png`), zero `.svg` or `http://` in `extension/readme.md`.
+  - **Manifest Verification (`extension/package.json`):**
+    - `version`: `"1.1.0"`
+    - Command `todopulse.createGithubIssue` registered (including inline TreeView item context action)
+    - Live Polar Org ID preserved: `c9b3a57f-c07f-4f81-b9b8-aa9f5b497a1e`
+    - Live Polar Checkout URL preserved: `https://buy.polar.sh/polar_cl_wsM9r9y1kBAy9ef0mBAL5EnlLwSt3E8MHYs5S0n7F0C`

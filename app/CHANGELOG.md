@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.0] - 2026-11-29
+
+### Added
+- **1-Click GitHub Issue Generator (Free):**
+  - New command **`TodoPulse: Create GitHub Issue from Task`** (`todopulse.createGithubIssue`, also available inline on every task in the sidebar TreeView) extracts the surrounding code snippet, infers the Markdown fence language, reads your GitHub `origin` remote, and opens a prefilled GitHub Issue URL (or copies clean Issue Markdown to your clipboard when offline / non-GitHub).
+
 ## [1.0.0] - 2026-11-27
 
 ### Added

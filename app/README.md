@@ -18,7 +18,7 @@ Built as a clean-room, zero-binary-dependency replacement for legacy ripgrep-bas
 | Ripgrep-free streaming scanner (Desktop, Remote-SSH, WSL, DevContainers) | Included | Included |
 | Sidebar TreeView (File / Tag / Folder grouping + click-to-jump) | Included | Included |
 | Built-in & custom tags + inline editor highlight decorations | Included | Included |
-| `.gitignore` / `.vscodeignore` + binary skipping + `todo-tree.*` migrator | Included | Included |
+| `.gitignore` / `.vscodeignore` + binary skipping + `todo-tree.*` migrator + **1-Click GitHub Issue Generator** | Included | Included |
 | **Git-Blame Author, Stale Age (>30d/>90d/>180d) & Branch Diff Filtering** | — | Included |
 | **Local Tech-Debt Dashboard Webview** (Hotspots, Stalest TODOs, Tag Chart, Authors) | — | Included |
 | **Sprint & Audit Report Export** (Markdown table, RFC-4180 CSV, JSON) | — | Included |

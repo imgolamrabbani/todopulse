@@ -8,6 +8,11 @@ import {
   parseIgnoreFileContent,
 } from '../src/core/ignoreMatcher';
 import {
+  formatGithubIssue,
+  inferCodeFenceLanguage,
+  parseGithubRemote,
+} from '../src/core/issueFormatter';
+import {
   buildTagRegex,
   scanTextContent,
   scanWorkspace,
@@ -135,5 +140,63 @@ describe('Core: todoTreeMigrator', () => {
       'tagColors',
       'caseSensitive',
     ]);
+  });
+});
+
+describe('Core: issueFormatter (1-Click GitHub Issue Generator)', () => {
+  it('parses SSH and HTTPS GitHub remotes and rejects non-GitHub URLs', () => {
+    expect(parseGithubRemote('git@github.com:imgolamrabbani/todopulse.git')).toEqual({
+      owner: 'imgolamrabbani',
+      repo: 'todopulse',
+    });
+    expect(parseGithubRemote('https://github.com/octocat/hello-world.git')).toEqual({
+      owner: 'octocat',
+      repo: 'hello-world',
+    });
+    expect(parseGithubRemote('ssh://git@github.com/acme/api-core.git')).toEqual({
+      owner: 'acme',
+      repo: 'api-core',
+    });
+    expect(parseGithubRemote('https://gitlab.com/acme/repo.git')).toBeNull();
+    expect(parseGithubRemote('')).toBeNull();
+  });
+
+  it('infers Markdown code fence languages from file extensions', () => {
+    expect(inferCodeFenceLanguage('src/auth/login.ts')).toBe('ts');
+    expect(inferCodeFenceLanguage('scripts/build.py')).toBe('python');
+    expect(inferCodeFenceLanguage('plugin/routeloom.php')).toBe('php');
+    expect(inferCodeFenceLanguage('unknown.xyz')).toBe('');
+  });
+
+  it('formats Markdown body and prefilled GitHub Issue URL, and falls back gracefully without remote', () => {
+    const item = {
+      id: 'src/api.ts:41:2:FIXME',
+      tag: 'FIXME',
+      text: 'handle 429 retry backoff',
+      filePath: '/ws/src/api.ts',
+      relativePath: 'src/api.ts',
+      line: 41,
+      column: 2,
+      lineText: '// FIXME: handle 429 retry backoff',
+    };
+
+    const withRemote = formatGithubIssue(item, {
+      snippet: '  // FIXME: handle 429 retry backoff\n  return fetch(url);',
+      remoteUrl: 'git@github.com:imgolamrabbani/todopulse.git',
+    });
+
+    expect(withRemote.title).toBe('[FIXME] handle 429 retry backoff');
+    expect(withRemote.labels).toEqual(['bug']);
+    expect(withRemote.body).toContain('`src/api.ts:42`');
+    expect(withRemote.body).toContain('```ts');
+    expect(withRemote.body).toContain('return fetch(url);');
+    expect(withRemote.issueUrl).toContain(
+      'https://github.com/imgolamrabbani/todopulse/issues/new?'
+    );
+    expect(withRemote.issueUrl).toContain('labels=bug');
+
+    const withoutRemote = formatGithubIssue(item);
+    expect(withoutRemote.issueUrl).toBeUndefined();
+    expect(withoutRemote.body).toContain('// FIXME: handle 429 retry backoff');
   });
 });
